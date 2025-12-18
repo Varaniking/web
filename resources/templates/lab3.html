@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab2</title>
+    <link rel="stylesheet" href="/static/css/common.css">
+</head>
+<script type="text/javascript" src="/static/js/min.js"></script>
+<script type="text/javascript" src="/static/js/shortest-word.js"></script>
+<body style="padding: 0 0 0 0; margin: 0 0 0 0;">
+    <div class="container">
+        <div class="slider">
+            <img class="avatar" src="/static/images/avatar.jpeg"/>
+            <a href="/lab1.html" class="lab-link">Лабораторная работа №1</a>
+            <a href="/lab2.html" class="lab-link">Лабораторная работа №2</a>
+   <a href="/lab3.html" class="lab-link">Лабораторная работа №3</a>
+        </div>
+        <div class="main">
+            <div class="info">
+                <div class="left_info">
+                    <img class="menu-btn" src="/static/images/menu-icon.png"/>
+                    <div class="name_info">
+                        <p>Иванов Иван</p>
+                    </div>
+                </div>
+                <div class="right_info">
+                    <p>Лаборатоная работа №3</p>
+                </div>
+            </div>
+            <div class="window">
+    <!-- Кнопка и меню -->
+    <section id="sec1" class="section">
+        <button id="swapColorsBtn" class="change-btn">Поменять цвета</button>
+        <nav class="menu">
+            <a href="#sec1">Раздел 1</a>
+            <a href="#sec2">Раздел 2</a>
+            <a href="#sec3">Раздел 3</a>
+            <a href="#sec4">Раздел 4</a>
+            <a href="#sec5">Раздел 5</a>
+        </nav>
+    </section>
+
+    <!-- Галерея -->
+    <section id="sec2" class="section">
+        <div class="gallery">
+            <img src="https://picsum.photos/seed/1/100" class="thumb" alt="">
+            <img src="https://picsum.photos/seed/2/100" class="thumb" alt="">
+            <img src="https://picsum.photos/seed/3/100" class="thumb" alt="">
+        </div>
+        <div id="bigImageContainer">
+            <img id="bigImage" src="" alt="">
+        </div>
+    </section>
+
+    <!-- Длинный текст -->
+    <section id="sec3" class="section">
+        <p id="longText">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent convallis, lorem nec elementum lacinia, felis mi cursus purus, at tempus turpis magna a nisl. 
+            Integer vehicula convallis orci, nec blandit justo tristique in. Curabitur non volutpat lorem. Nulla facilisi. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; 
+            Sed vitae orci in risus eleifend placerat. Donec malesuada velit nec risus tincidunt, vel fermentum lorem placerat. Suspendisse potenti.
+            <span id="hiddenPart" style="display:none;">
+            Morbi vehicula sem sit amet erat varius, nec porttitor urna fermentum. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.
+            Nulla eu lectus a ipsum imperdiet interdum. Aliquam erat volutpat. Donec maximus feugiat metus, vitae pulvinar ligula mattis ut.
+            </span>
+        </p>
+        <button id="toggleTextBtn">Показать больше</button>
+    </section>
+
+    <!-- Счётчик -->
+    <section id="sec4" class="section">
+        <button id="countBtn">+</button>
+        <span id="counter">0</span>
+        <p id="maxMsg" style="display:none; color:red;">Достигнуто максимальное значение</p>
+    </section>
+
+    <!-- Калькулятор и кнопка наверх -->
+    <section id="sec5" class="section">
+        <form id="optionsForm">
+            <label><input type="checkbox" value="50"> Добавить кофе +50₽</label><br>
+            <label><input type="checkbox" value="30"> Добавить сахар +30₽</label><br>
+            <label><input type="checkbox" value="70"> Добавить десерт +70₽</label><br>
+        </form>
+        <p>Общая цена: <span id="totalPrice">0</span>₽</p>
+        <button id="toTopBtn">Наверх</button>
+    </section>
+</div>
+
+<style>
+    .section {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        transition: background 0.5s;
+    }
+    .menu a {
+        margin: 0 10px;
+        text-decoration: none;
+        color: white;
+        background: rgba(0,0,0,0.3);
+        padding: 5px 10px;
+        border-radius: 5px;
+    }
+     #sec2 {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 80px;
+        overflow: hidden; /* чтобы обрезать всплывающее изображение */
+    }
+
+    .gallery {
+        display: flex;
+        gap: 25px;
+        margin-top: 40px;
+        z-index: 1;
+    }
+
+    .thumb {
+        width: 120px;
+        cursor: pointer;
+        border-radius: 10px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .thumb:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    }
+
+    /* окно с большим изображением */
+    #bigImageContainer {
+        position: absolute;
+        inset: 0; /* растягиваем на весь второй раздел */
+        background: rgba(0,0,0,0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        display: none;
+        z-index: 5;
+    }
+
+    #bigImageContainer img {
+        width: 400px;
+        border-radius: 10px;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+    }
+	
+	.change-btn{
+		 margin-bottom: 40px; /* отступ между кнопкой и меню */
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        background: rgba(0,0,0,0.3);
+        color: white;
+        cursor: pointer;
+        transition: background 0.3s;
+	}
+</style>
+
+<script>
+    // Цвета
+    let color1 = "#87CEFA";
+    let color2 = "#FFB6C1";
+
+    function applyZebra() {
+        document.querySelectorAll('.section').forEach((sec, i) => {
+            sec.style.background = (i % 2 === 0) ? color1 : color2;
+        });
+    }
+    applyZebra();
+
+    // Переключение цветов
+    document.getElementById('swapColorsBtn').addEventListener('click', () => {
+        [color1, color2] = [color2, color1];
+        applyZebra();
+    });
+
+    // Плавный скролл
+    document.querySelectorAll('.menu a').forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            document.querySelector(link.getAttribute('href')).scrollIntoView({behavior: "smooth"});
+        });
+    });
+
+    // Галерея
+    const thumbs = document.querySelectorAll('.thumb');
+    const bigContainer = document.getElementById('bigImageContainer');
+    const bigImg = document.getElementById('bigImage');
+
+    thumbs.forEach(t => {
+        t.addEventListener('click', () => {
+            bigImg.src = t.src.replace('/100', '/600');
+            bigContainer.style.display = 'block';
+            setTimeout(() => bigImg.style.opacity = 1, 100);
+        });
+    });
+    bigContainer.addEventListener('click', () => {
+        bigImg.style.opacity = 0;
+        setTimeout(() => bigContainer.style.display = 'none', 500);
+    });
+
+    // Показать/Скрыть текст
+    const hiddenPart = document.getElementById('hiddenPart');
+    const toggleBtn = document.getElementById('toggleTextBtn');
+    toggleBtn.addEventListener('click', () => {
+        const isHidden = hiddenPart.style.display === 'none';
+        hiddenPart.style.display = isHidden ? 'inline' : 'none';
+        toggleBtn.textContent = isHidden ? 'Скрыть' : 'Показать больше';
+    });
+
+    // Счётчик
+    let count = 0;
+    document.getElementById('countBtn').addEventListener('click', () => {
+        if (count < 10) {
+            count++;
+            document.getElementById('counter').textContent = count;
+        }
+        if (count === 10) {
+            document.getElementById('maxMsg').style.display = 'block';
+        }
+    });
+
+    // Калькулятор
+    const form = document.getElementById('optionsForm');
+    form.addEventListener('change', () => {
+        let total = 0;
+        form.querySelectorAll('input:checked').forEach(ch => total += +ch.value);
+        document.getElementById('totalPrice').textContent = total;
+    });
+
+    // Кнопка наверх
+    document.getElementById('toTopBtn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" ></script>
+    <script>
+        $('.menu-btn').on('click', function(e) {
+            e.preventDefault();
+            $('.slider').toggleClass('collapsed');
+            $('.main').toggleClass('expanded');
+        })
+    </script>
+	
+</body>
+</html>

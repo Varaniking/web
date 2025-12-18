@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab2</title>
+    <link rel="stylesheet" href="/static/css/common.css">
+</head>
+<script type="text/javascript" src="/static/js/min.js"></script>
+<script type="text/javascript" src="/static/js/shortest-word.js"></script>
+<body style="padding: 0 0 0 0; margin: 0 0 0 0;">
+    <div class="container">
+        <div class="slider">
+            <img class="avatar" src="/static/images/avatar.jpeg"/>
+            <a href="/lab1.html" class="lab-link">Лабораторная работа №1</a>
+            <a href="/lab2.html" class="lab-link">Лабораторная работа №2</a>
+        </div>
+        <div class="main">
+            <div class="info">
+                <div class="left_info">
+                    <img class="menu-btn" src="/static/images/menu-icon.png"/>
+                    <div class="name_info">
+                        <p>Иванов Иван</p>
+                    </div>
+                </div>
+                <div class="right_info">
+                    <p>Лаборатоная работа №2</p>
+                </div>
+            </div>
+            <div class="window">
+				<input class= "input" id="task1input" ></input>
+				<button class="button-result" onclick="min()"> Выполнить</button>
+				<input readonly class="input" type="text" name="результат" id="task1result" />
+				
+				<input class= "input" id="task2input" ></input>
+				<button class="button-result" onclick="shortestWord()"> Выполнить</button>
+				<input readonly class="input" type="text" name="результат" id="task2result" />
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" ></script>
+    <script>
+        $('.menu-btn').on('click', function(e) {
+            e.preventDefault();
+            $('.slider').toggleClass('collapsed');
+            $('.main').toggleClass('expanded');
+        })
+    </script>
+	
+</body>
+</html>
